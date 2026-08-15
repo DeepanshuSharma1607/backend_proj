@@ -1,11 +1,11 @@
 from fastapi import APIRouter , status  , Depends
 from fastapi import  status , HTTPException 
 from typing import  List
-from src.books.schemas import BookCreateModel , BookUpdateModel , Book
+from .schemas import BookCreateModel , BookUpdateModel , Book , BookDetailModel
 from fastapi.exceptions import HTTPException
 from sqlmodel.ext.asyncio.session import AsyncSession
 from src.db.main import get_session
-from src.books.service import BookService
+from .service import BookService
 from src.auth.dependencies import AccessTokenBearer , RoleChecker
 
 book_router = APIRouter()
@@ -13,7 +13,7 @@ book_service = BookService()
 access_token_bearer = AccessTokenBearer()
 role_checker =Depends(RoleChecker(['admin','user']))
 
-@book_router.get("/",response_model=List[Book] , dependencies = [role_checker])
+@book_router.get("/",response_model=List[BookDetailModel] , dependencies = [role_checker])
 async def get_all_books(session : AsyncSession = Depends(get_session) , 
                         user_detail = Depends(access_token_bearer)):
     books = await book_service.get_all_books(session)
@@ -46,7 +46,7 @@ async def create_book(book_data : BookCreateModel ,
  
 
 @book_router.get("/search_book/{book_uid}" , 
-                 response_model = Book ,
+                 response_model = BookDetailModel ,
                    dependencies = [role_checker])
 
 async def search_book(book_uid : str ,

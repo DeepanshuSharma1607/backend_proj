@@ -25,10 +25,8 @@ class User(SQLModel , table = True):
     password_hash : str = Field(exclude = True)
     created_at  :   datetime = Field(sa_column=Column(pg.TIMESTAMP,default = datetime.now))
     updated_at  :   datetime = Field(sa_column=Column(pg.TIMESTAMP,default = datetime.now))
-    books : List["Book"] = Relationship(back_populates = "user", sa_relationship_kwargs = {'lazy':'selectin'})
-    reviews: List["Reviews"] = Relationship(
-            back_populates="reviews"
-        )
+    books: List["Book"] = Relationship(back_populates="user", sa_relationship_kwargs={'lazy': 'selectin'})
+    reviews: List["Reviews"] = Relationship(back_populates="user", sa_relationship_kwargs={'lazy': 'selectin'})
 
     def __repr__(self):
         return f"<User {self.username}>"
@@ -53,7 +51,8 @@ class Book(SQLModel , table = True):
     language : str
     created_at : datetime = Field(sa_column=Column(pg.TIMESTAMP,default = datetime.now))
     updated_at : datetime = Field(sa_column=Column(pg.TIMESTAMP,default = datetime.now))
-    user : Optional[User] = Relationship(back_populates = "books")
+    user: Optional[User] = Relationship(back_populates="books")
+    reviews: List["Reviews"] = Relationship(back_populates="book")
 
     def __repr__(self):
         return f"<BOOK {self.title}>"
