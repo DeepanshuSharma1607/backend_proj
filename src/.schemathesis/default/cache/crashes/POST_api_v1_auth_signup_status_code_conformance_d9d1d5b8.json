@@ -1,0 +1,95 @@
+{
+  "operation": "POST /api/v1/auth/signup",
+  "method": "POST",
+  "path_template": "/api/v1/auth/signup",
+  "fingerprint": "d9d1d5b8",
+  "case_id": "Bvi3DW",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"email\": \"\", \"firstname\": \"\", \"lastname\": \"\", \"password\": \"\", \"username\": \"\"}' 'http://127.0.0.1:8000/api/v1/auth/signup?status_code=201'",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8000/api/v1/auth/signup?status_code=201",
+      "url_template": "http://127.0.0.1:8000/api/v1/auth/signup",
+      "headers": {
+        "User-Agent": "schemathesis/4.24.3",
+        "Accept-Encoding": "gzip, deflate, br, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "Bvi3DW",
+        "Content-Type": "application/json",
+        "Content-Length": "78"
+      },
+      "response": {
+        "status_code": 403,
+        "headers": {
+          "date": "Sun, 16 Aug 2026 06:32:10 GMT",
+          "server": "uvicorn",
+          "content-length": "71",
+          "content-type": "application/json"
+        },
+        "body": "{\"message\":\"User with email already exists\",\"error_code\":\"user_exists\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented HTTP status code\n\nReceived: 403\nDocumented: 200, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0002700000004551839,
+          "mode": "positive"
+        },
+        "components": {
+          "QUERY": "positive",
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Default value",
+            "location": null,
+            "parameter": "status_code",
+            "parameter_location": "QUERY",
+            "scenario": "default_value"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "QUERY": {
+            "status_code": 201
+          }
+        }
+      },
+      "path": "/api/v1/auth/signup",
+      "path_parameters": {},
+      "query": {
+        "status_code": "201"
+      },
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "email": "",
+          "firstname": "",
+          "lastname": "",
+          "password": "[Filtered]",
+          "username": ""
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "operation": "DELETE /api/v1/books/delete_book/{book_uid}",
+  "method": "DELETE",
+  "path_template": "/api/v1/books/delete_book/{book_uid}",
+  "fingerprint": "2c5fa07b",
+  "case_id": "yjxP1p",
+  "code_sample": "curl -X DELETE http://127.0.0.1:8000/api/v1/books/delete_book/0",
+  "sequence": [
+    {
+      "method": "DELETE",
+      "url": "http://127.0.0.1:8000/api/v1/books/delete_book/0",
+      "url_template": "http://127.0.0.1:8000/api/v1/books/delete_book/{book_uid}",
+      "headers": {
+        "User-Agent": "schemathesis/4.24.3",
+        "Accept-Encoding": "gzip, deflate, br, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "yjxP1p",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 401,
+        "headers": {
+          "date": "Sun, 16 Aug 2026 06:32:16 GMT",
+          "server": "uvicorn",
+          "www-authenticate": "[Filtered]",
+          "content-length": "30",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Not authenticated\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented HTTP status code\n\nReceived: 401\nDocumented: 204, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 3.35000004270114e-05,
+          "mode": "negative"
+        },
+        "components": {
+          "PATH": "positive",
+          "HEADER": "negative"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Missing `Authorization` at header",
+            "location": null,
+            "parameter": "Authorization",
+            "parameter_location": "HEADER",
+            "scenario": "missing_parameter"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "PATH": {
+            "book_uid": "0"
+          },
+          "HEADER": {}
+        }
+      },
+      "path": "/api/v1/books/delete_book/{book_uid}",
+      "path_parameters": {
+        "book_uid": "0"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null
+    }
+  ]
+}

@@ -19,10 +19,10 @@ role_checker = RoleChecker(['admin','user'])
 REFRESH_TOKEN_EXPIRY = 2
 
 @auth_router.post('/signup',
-                  response_model = UserModel)
+                  response_model = UserModel,
+                  status_code = status.HTTP_201_CREATED)  
 async def create_user_Account(user_data : UserCreateModel,
-                              session : AsyncSession = Depends(get_session),
-                              status_code = status.HTTP_201_CREATED):
+                              session : AsyncSession = Depends(get_session)):  
     email = user_data.email
 
     user_exists = await user_services.user_exists(user_data.email , session)

@@ -1,0 +1,89 @@
+{
+  "operation": "POST /api/v1/books/create_book",
+  "method": "POST",
+  "path_template": "/api/v1/books/create_book",
+  "fingerprint": "c0e7cba8",
+  "case_id": "1fgKC8",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"author\": \"\", \"language\": \"\", \"page_count\": 0, \"published_date\": \"2000-01-01\", \"publisher\": \"\", \"title\": \"\"}' http://127.0.0.1:8000/api/v1/books/create_book",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8000/api/v1/books/create_book",
+      "url_template": "http://127.0.0.1:8000/api/v1/books/create_book",
+      "headers": {
+        "User-Agent": "schemathesis/4.24.3",
+        "Accept-Encoding": "gzip, deflate, br, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "1fgKC8",
+        "Content-Type": "application/json",
+        "Content-Length": "109"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "date": "Sun, 16 Aug 2026 06:32:17 GMT",
+          "server": "uvicorn",
+          "content-length": "227",
+          "content-type": "application/json"
+        },
+        "body": "{\"uid\":\"a2ef6ea3-b172-44eb-8266-3d7a49ac0e21\",\"title\":\"\",\"author\":\"\",\"publisher\":\"\",\"published_date\":\"2000-01-01\",\"page_count\":0,\"language\":\"\",\"created_at\":\"2026-08-16T12:02:18.386574\",\"updated_at\":\"2026-08-16T12:02:18.386574\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "response_schema_conformance",
+          "status": "failure",
+          "message": "Response violates schema\n\n\"2026-08-16T12:02:18.386574\" is not a \"date-time\"\n\nValidated against the response schema for status code 201.\n\nSchema at /properties/updated_at:\n\n    {\n        \"format\": \"date-time\",\n        \"type\": \"string\",\n        \"title\": \"Updated At\"\n    }\n\nValue:\n\n    \"2026-08-16T12:02:18.386574\""
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.008339799998793751,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "fuzzing",
+          "data": {
+            "type": "FuzzingPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/v1/books/create_book",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "author": "[Filtered]",
+          "language": "",
+          "page_count": 0,
+          "published_date": "2000-01-01",
+          "publisher": "",
+          "title": ""
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null
+    }
+  ]
+}

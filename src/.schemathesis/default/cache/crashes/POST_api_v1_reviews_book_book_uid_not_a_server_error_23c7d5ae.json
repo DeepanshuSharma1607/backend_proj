@@ -1,0 +1,88 @@
+{
+  "operation": "POST /api/v1/reviews/book/{book_uid}",
+  "method": "POST",
+  "path_template": "/api/v1/reviews/book/{book_uid}",
+  "fingerprint": "23c7d5ae",
+  "case_id": "myL6ZU",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"rating\": 1, \"review\": \"\"}' http://127.0.0.1:8000/api/v1/reviews/book/0",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8000/api/v1/reviews/book/0",
+      "url_template": "http://127.0.0.1:8000/api/v1/reviews/book/{book_uid}",
+      "headers": {
+        "User-Agent": "schemathesis/4.24.3",
+        "Accept-Encoding": "gzip, deflate, br, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "myL6ZU",
+        "Content-Type": "application/json",
+        "Content-Length": "27"
+      },
+      "response": {
+        "status_code": 500,
+        "headers": {
+          "date": "Sun, 16 Aug 2026 06:32:17 GMT",
+          "server": "uvicorn",
+          "content-length": "40",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"OOPS...Something went Wrong\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "not_a_server_error",
+          "status": "failure",
+          "message": "Server error"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.010907300000326359,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive",
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "fuzzing",
+          "data": {
+            "type": "FuzzingPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/v1/reviews/book/{book_uid}",
+      "path_parameters": {
+        "book_uid": "0"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "rating": 1,
+          "review": ""
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null
+    }
+  ]
+}

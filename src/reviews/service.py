@@ -6,7 +6,7 @@ from .schemas import ReviewCreateModel
 from fastapi.exceptions import HTTPException
 from fastapi import status
 import logging
-from src.errors import BookNotFound , UserNotFound
+from src.errors import BookNotFound , UserNotFound , BooklyException
 
 book_service = BookService()
 user_service = Userservice()
@@ -32,8 +32,8 @@ class ReviewService:
             await session.refresh(new_review)
             return new_review
 
-        except HTTPException:
-            raise 
+        except (HTTPException, BooklyException):   
+            raise
         except Exception as e:
             logging.exception(e)
             raise HTTPException(

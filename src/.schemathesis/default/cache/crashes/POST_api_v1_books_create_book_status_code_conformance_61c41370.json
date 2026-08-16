@@ -1,0 +1,92 @@
+{
+  "operation": "POST /api/v1/books/create_book",
+  "method": "POST",
+  "path_template": "/api/v1/books/create_book",
+  "fingerprint": "61c41370",
+  "case_id": "wCcrcU",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"author\": \"\", \"language\": \"\", \"page_count\": 0, \"published_date\": \"2000-01-01\", \"publisher\": \"\", \"title\": \"\"}' http://127.0.0.1:8000/api/v1/books/create_book",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8000/api/v1/books/create_book",
+      "url_template": "http://127.0.0.1:8000/api/v1/books/create_book",
+      "headers": {
+        "User-Agent": "schemathesis/4.24.3",
+        "Accept-Encoding": "gzip, deflate, br, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "wCcrcU",
+        "Content-Type": "application/json",
+        "Content-Length": "109"
+      },
+      "response": {
+        "status_code": 401,
+        "headers": {
+          "date": "Sun, 16 Aug 2026 06:32:13 GMT",
+          "server": "uvicorn",
+          "www-authenticate": "[Filtered]",
+          "content-length": "30",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Not authenticated\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented HTTP status code\n\nReceived: 401\nDocumented: 201, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 4.7199999244185165e-05,
+          "mode": "negative"
+        },
+        "components": {
+          "HEADER": "negative",
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Missing `Authorization` at header",
+            "location": null,
+            "parameter": "Authorization",
+            "parameter_location": "HEADER",
+            "scenario": "missing_parameter"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "HEADER": {}
+        }
+      },
+      "path": "/api/v1/books/create_book",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "author": "[Filtered]",
+          "language": "",
+          "page_count": 0,
+          "published_date": "2000-01-01",
+          "publisher": "",
+          "title": ""
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null
+    }
+  ]
+}
