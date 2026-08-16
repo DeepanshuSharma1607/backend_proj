@@ -9,6 +9,7 @@ from datetime import timedelta , datetime
 from fastapi.responses import JSONResponse
 from .dependencies import RefreshTokenBearer , AccessTokenBearer , get_current_user , RoleChecker
 from src.db.redis import add_jti_to_blocklist
+from src.errors import InvalidCredentials , UserAlreadyExists , UserNotFound , InvalidToken
 
 
 auth_router = APIRouter()
@@ -27,7 +28,7 @@ async def create_user_Account(user_data : UserCreateModel,
     user_exists = await user_services.user_exists(user_data.email , session)
 
     if user_exists:
-        raise HTTPException(status_code = status.HTTP_403_FORBIDDEN, detail = "User with email already exists")
+        raise UserAlreadyExists()
     
     new_user = await user_services.create_user(user_data, session)
 
@@ -77,10 +78,7 @@ async def login_users(
                     }
                 }
             )
-    raise HTTPException(
-        status_code = status.HTTP_401_UNAUTHORIZED,
-        detail = "Invalid Email or Password"
-    )
+    raise InvalidCredentials()
 
 
 @auth_router.get('/refresh_token')
@@ -97,8 +95,7 @@ async def get_new_access_token(token_details : dict = Depends(RefreshTokenBearer
             "access_token":new_access_token
         })
     
-    raise HTTPException(status_code = status.HTTP_400_BAD_REQUEST , detail = "Invalid or Valid Token"
-                        )
+    raise InvalidToken()
 
 
 @auth_router.get('/me' , response_model = UserBooksModel)

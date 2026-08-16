@@ -8,6 +8,10 @@ from sqlmodel.ext.asyncio.session import AsyncSession
 from src.db.main import get_session
 from .service import Userservice
 from src.db.models import User 
+from src.errors import (
+    InvalidToken , RefreshTokenRequired , 
+    AccessTokenRequired , InsufficientPermission
+)
 from typing import List
 
 user_service = Userservice()
@@ -24,24 +28,12 @@ class TokenBearer(HTTPBearer):
         token_data = decode_token(token)
 
         if not self.token_valid(token_data):
-
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail = {
-                        "error" : "This token has been invalid or revoked",
-                        "resolution" : "Please get new token"
-                        }
-                    )
+            raise InvalidToken()
+        
         token_jti = token_data.get('jti')
 
         if not token_jti or await token_in_blocklist(token_jti):
-            raise HTTPException(
-                            status_code=status.HTTP_403_FORBIDDEN,
-                            detail = {
-                                "error" : "This token has been invalid or revoked",
-                                "resolution" : "Please get new token"
-                                    }
-                        )
+            raise InvalidToken()
 
         self.verify_token_data(token_data)
 
@@ -60,10 +52,7 @@ class AccessTokenBearer(TokenBearer):
     def verify_token_data(self, token_data: dict) -> None:
 
         if token_data.get('refresh') is True:
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail="Please provide an access token, not a refresh token"
-            )
+            raise AccessTokenRequired()
 
 
 class RefreshTokenBearer(TokenBearer):
@@ -71,10 +60,7 @@ class RefreshTokenBearer(TokenBearer):
     def verify_token_data(self, token_data: dict) -> None:
 
         if token_data.get('refresh') is not True:
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail="Please provide a valid refresh token"
-            )
+            raise RefreshTokenRequired()
 
 
 async def get_current_user(token_details : dict = Depends(AccessTokenBearer()),
@@ -97,9 +83,6 @@ class RoleChecker:
         if current_user.role in self.allowed_roles:
             return True
 
-        raise HTTPException(
-            status_code = status.HTTP_403_FORBIDDEN,
-            detail = "operation not permitted"
-        )
+        raise InsufficientPermission()
 
      

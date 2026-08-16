@@ -3,10 +3,15 @@ from .schemas import BookCreateModel , BookUpdateModel
 from sqlmodel import select , desc
 from src.db.models import Book
 from datetime import datetime
+from sqlalchemy.orm import selectinload
 
 class BookService:
     async def get_all_books(self,session : AsyncSession):
-        statement = select(Book).order_by(desc(Book.created_at))
+        statement = (
+            select(Book)
+            .options(selectinload(Book.reviews))
+            .order_by(desc(Book.created_at))
+        )
 
         result = await session.exec(statement)
 
@@ -20,7 +25,11 @@ class BookService:
             return result.all()
 
     async def get_book(self, book_uid : str ,session : AsyncSession):
-        statement = select(Book).where(Book.uid == book_uid)
+        statement = (
+            select(Book)
+            .where(Book.uid == book_uid)
+            .options(selectinload(Book.reviews))
+        )
         
         result = await session.exec(statement)
 
@@ -41,7 +50,8 @@ class BookService:
 
         session.add(new_book)
 
-        await session.commit()     
+        await session.commit()  
+        await session.refresh(new_book)   
 
         return new_book   
 
@@ -56,6 +66,7 @@ class BookService:
                 setattr(book_to_update , k , v)
 
             await session.commit()
+            await session.refresh(book_to_update)
 
             return book_to_update
         

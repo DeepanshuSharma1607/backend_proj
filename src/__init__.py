@@ -1,9 +1,22 @@
-from fastapi import FastAPI
+from fastapi import FastAPI , status
 from src.books.routes import book_router
 from src.auth.routes import auth_router
 from contextlib import asynccontextmanager
 from src.db.main import init_db
 from src.reviews.routes import review_router
+from .errors import (
+    BooklyException,
+    InvalidToken,
+    RevokedToken,
+    AccessTokenRequired,
+    RefreshTokenRequired,
+    UserAlreadyExists,
+    InsufficientPermission,
+    InvalidCredentials,
+    BookNotFound,
+    UserNotFound,
+    create_exception_handler,
+)
 
 version = "v1"
 
@@ -20,6 +33,106 @@ app = FastAPI(
     title = "Bookly",
     description = "A REST API for a book review web service",
     version = version,
+)
+
+
+app.add_exception_handler(
+    UserAlreadyExists,
+    create_exception_handler(
+        status_code=status.HTTP_403_FORBIDDEN,
+        initial_detail={
+            "message": "User with email already exists",
+            "error_code": "user_exists"
+        }
+    )
+)
+
+app.add_exception_handler(
+    UserNotFound,
+    create_exception_handler(
+        status_code=status.HTTP_404_NOT_FOUND,
+        initial_detail={
+            "message": "User not found",
+            "error_code": "user_not_found"
+        }
+    )
+)
+
+app.add_exception_handler(
+    BookNotFound,
+    create_exception_handler(
+        status_code=status.HTTP_404_NOT_FOUND,
+        initial_detail={
+            "message": "Book not found",
+            "error_code": "book_not_found"
+        }
+    )
+)
+
+app.add_exception_handler(
+    InvalidCredentials,
+    create_exception_handler(
+        status_code=status.HTTP_400_BAD_REQUEST,
+        initial_detail={
+            "message": "Invalid email or password",
+            "error_code": "invalid_credentials"
+        }
+    )
+)
+
+app.add_exception_handler(
+    InvalidToken,
+    create_exception_handler(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        initial_detail={
+            "message": "Token is invalid or expired",
+            "error_code": "invalid_token"
+        }
+    )
+)
+
+app.add_exception_handler(
+    RevokedToken,
+    create_exception_handler(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        initial_detail={
+            "message": "Token has been revoked",
+            "error_code": "token_revoked"
+        }
+    )
+)
+
+app.add_exception_handler(
+    AccessTokenRequired,
+    create_exception_handler(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        initial_detail={
+            "message": "Please provide a valid access token",
+            "error_code": "access_token_required"
+        }
+    )
+)
+
+app.add_exception_handler(
+    RefreshTokenRequired,
+    create_exception_handler(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        initial_detail={
+            "message": "Please provide a valid refresh token",
+            "error_code": "refresh_token_required"
+        }
+    )
+)
+
+app.add_exception_handler(
+    InsufficientPermission,
+    create_exception_handler(
+        status_code=status.HTTP_403_FORBIDDEN,
+        initial_detail={
+            "message": "You do not have enough permissions to perform this action",
+            "error_code": "insufficient_permission"
+        }
+    )
 )
 
 app.include_router(book_router , prefix = f"/api/{version}/books",tags = ['books'])
